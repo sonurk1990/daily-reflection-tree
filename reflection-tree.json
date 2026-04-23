@@ -1,0 +1,281 @@
+[
+  {
+    "id": "START",
+    "parentId": null,
+    "type": "start",
+    "text": "Good evening. Let's take 5 minutes to look at your day — not to judge it, just to understand it.",
+    "target": "A1_Q1"
+  },
+
+  {
+    "id": "A1_Q1",
+    "parentId": "START",
+    "type": "question",
+    "text": "How would you describe your day in one word?",
+    "options": [
+      {"text": "Productive", "next": "A1_D1"},
+      {"text": "Tough",      "next": "A1_D1"},
+      {"text": "Mixed",      "next": "A1_D1"},
+      {"text": "Frustrating","next": "A1_D1"}
+    ]
+  },
+
+  {
+    "id": "A1_D1",
+    "parentId": "A1_Q1",
+    "type": "decision",
+    "routing": [
+      {
+        "if": {"type": "answer_in", "node": "A1_Q1", "values": ["Productive", "Mixed"]},
+        "target": "A1_Q2_HIGH"
+      },
+      {
+        "if": {"type": "answer_in", "node": "A1_Q1", "values": ["Tough", "Frustrating"]},
+        "target": "A1_Q2_LOW"
+      }
+    ]
+  },
+
+  {
+    "id": "A1_Q2_HIGH",
+    "parentId": "A1_D1",
+    "type": "question",
+    "text": "You called it '{A1_Q1.answer}'. When something went well today, what made it happen?",
+    "options": [
+      {"text": "I had prepared for it",           "next": "A1_R_INT", "signal": "axis1:internal"},
+      {"text": "The team came through for me",     "next": "A1_R_INT", "signal": "axis1:internal"},
+      {"text": "I adapted when plans changed",     "next": "A1_R_INT", "signal": "axis1:internal"},
+      {"text": "Honestly, I got lucky",            "next": "A1_R_EXT", "signal": "axis1:external"}
+    ]
+  },
+
+  {
+    "id": "A1_Q2_LOW",
+    "parentId": "A1_D1",
+    "type": "question",
+    "text": "You called it '{A1_Q1.answer}'. When things got hard today, where did your mind first go?",
+    "options": [
+      {"text": "What I could do differently",      "next": "A1_R_INT", "signal": "axis1:internal"},
+      {"text": "What others should have done",     "next": "A1_R_EXT", "signal": "axis1:external"},
+      {"text": "How to adapt and keep moving",     "next": "A1_R_INT", "signal": "axis1:internal"},
+      {"text": "How unfair the situation felt",    "next": "A1_R_EXT", "signal": "axis1:external"}
+    ]
+  },
+
+  {
+    "id": "A1_R_INT",
+    "parentId": null,
+    "type": "reflection",
+    "text": "You stayed in the driver's seat today — even when it was hard. Agency doesn't mean everything goes your way. It means you keep asking: 'What's my next move?' That's a muscle. You used it today.",
+    "target": "BRIDGE_1_2"
+  },
+
+  {
+    "id": "A1_R_EXT",
+    "parentId": null,
+    "type": "reflection",
+    "text": "Today, the weight of circumstances felt real. That's honest. But somewhere in there, you made a call — even if it was just deciding how to feel about it. That call was yours, and it mattered more than you might think.",
+    "target": "BRIDGE_1_2"
+  },
+
+  {
+    "id": "BRIDGE_1_2",
+    "parentId": null,
+    "type": "bridge",
+    "text": "You've looked at how you handled today. Now let's look at what you gave.",
+    "target": "A2_Q1"
+  },
+
+  {
+    "id": "A2_Q1",
+    "parentId": "BRIDGE_1_2",
+    "type": "question",
+    "text": "Think about your most memorable interaction today. What was mainly on your mind?",
+    "options": [
+      {"text": "What this person needed from me",   "next": "A2_D1"},
+      {"text": "Whether I was getting what I needed","next": "A2_D1"},
+      {"text": "Whether the exchange felt fair",    "next": "A2_D1"},
+      {"text": "Getting through it efficiently",   "next": "A2_D1"}
+    ]
+  },
+
+  {
+    "id": "A2_D1",
+    "parentId": "A2_Q1",
+    "type": "decision",
+    "routing": [
+      {
+        "if": {"type": "answer_in", "node": "A2_Q1", "values": ["What this person needed from me"]},
+        "target": "A2_Q2_HIGH"
+      },
+      {
+        "else": true,
+        "target": "A2_Q2_LOW"
+      }
+    ]
+  },
+
+  {
+    "id": "A2_Q2_HIGH",
+    "parentId": "A2_D1",
+    "type": "question",
+    "text": "When you helped or put in effort today, what was the real driver?",
+    "options": [
+      {"text": "I genuinely cared about the outcome",       "next": "A2_R_CONTRIB", "signal": "axis2:contribution"},
+      {"text": "The team needed it and I stepped up",       "next": "A2_R_CONTRIB", "signal": "axis2:contribution"},
+      {"text": "I wanted to be seen as someone who helps",  "next": "A2_R_ENTITL",  "signal": "axis2:entitlement"},
+      {"text": "It was expected, so I did it",              "next": "A2_R_ENTITL",  "signal": "axis2:entitlement"}
+    ]
+  },
+
+  {
+    "id": "A2_Q2_LOW",
+    "parentId": "A2_D1",
+    "type": "question",
+    "text": "When something felt frustrating or unfair today, what was at the center of it?",
+    "options": [
+      {"text": "My effort wasn't noticed or appreciated",   "next": "A2_R_ENTITL",  "signal": "axis2:entitlement"},
+      {"text": "Others weren't putting in what I was",      "next": "A2_R_ENTITL",  "signal": "axis2:entitlement"},
+      {"text": "A process or system that let everyone down","next": "A2_R_CONTRIB", "signal": "axis2:contribution"},
+      {"text": "A gap I could see and wanted to fix",       "next": "A2_R_CONTRIB", "signal": "axis2:contribution"}
+    ]
+  },
+
+  {
+    "id": "A2_R_CONTRIB",
+    "parentId": null,
+    "type": "reflection",
+    "text": "Contribution is a posture, not just an action. You showed up thinking about what you could give — that's the foundation of teams that actually work. The work you did today landed somewhere, even if you didn't see it.",
+    "target": "BRIDGE_2_3"
+  },
+
+  {
+    "id": "A2_R_ENTITL",
+    "parentId": null,
+    "type": "reflection",
+    "text": "Noticing what you receive isn't wrong — it's human. The question is whether it crowds out noticing what you give. Tomorrow, try one small experiment: ask first what you can add, before asking what you're owed. See what shifts.",
+    "target": "BRIDGE_2_3"
+  },
+
+  {
+    "id": "BRIDGE_2_3",
+    "parentId": null,
+    "type": "bridge",
+    "text": "You've looked at how you handled things, and what you gave. Now — who else was in the picture today?",
+    "target": "A3_Q1"
+  },
+
+  {
+    "id": "A3_Q1",
+    "parentId": "BRIDGE_2_3",
+    "type": "question",
+    "text": "When you think about today's most difficult moment, whose experience came to mind first?",
+    "options": [
+      {"text": "Just mine — it was my problem to solve",    "next": "A3_D1"},
+      {"text": "My team — we were all in it together",      "next": "A3_D1"},
+      {"text": "A specific colleague who seemed affected",  "next": "A3_D1"},
+      {"text": "The people our work is meant to serve",     "next": "A3_D1"}
+    ]
+  },
+
+  {
+    "id": "A3_D1",
+    "parentId": "A3_Q1",
+    "type": "decision",
+    "routing": [
+      {
+        "if": {"type": "answer_in", "node": "A3_Q1", "values": ["Just mine — it was my problem to solve"]},
+        "target": "A3_Q2_LOW"
+      },
+      {
+        "else": true,
+        "target": "A3_Q2_HIGH"
+      }
+    ]
+  },
+
+  {
+    "id": "A3_Q2_HIGH",
+    "parentId": "A3_D1",
+    "type": "question",
+    "text": "You noticed others today. Did you do anything with that awareness?",
+    "options": [
+      {"text": "Yes — I checked in or offered support",     "next": "A3_R_WIDE",   "signal": "axis3:altrocentric"},
+      {"text": "I held it in mind; it shaped how I acted",  "next": "A3_R_WIDE",   "signal": "axis3:altrocentric"},
+      {"text": "I noticed but got pulled back to my own work","next": "A3_R_NARROW","signal": "axis3:self_centric"},
+      {"text": "Not really — I noticed but moved on",       "next": "A3_R_NARROW", "signal": "axis3:self_centric"}
+    ]
+  },
+
+  {
+    "id": "A3_Q2_LOW",
+    "parentId": "A3_D1",
+    "type": "question",
+    "text": "If today were a story, who would be the main character?",
+    "options": [
+      {"text": "Me — my goals and challenges were central",  "next": "A3_R_NARROW", "signal": "axis3:self_centric"},
+      {"text": "Me and one or two close colleagues",         "next": "A3_R_NARROW", "signal": "axis3:self_centric"},
+      {"text": "Hard to separate myself from the team",      "next": "A3_R_WIDE",   "signal": "axis3:altrocentric"},
+      {"text": "The work itself, which affects everyone",    "next": "A3_R_WIDE",   "signal": "axis3:altrocentric"}
+    ]
+  },
+
+  {
+    "id": "A3_R_WIDE",
+    "parentId": null,
+    "type": "reflection",
+    "text": "You see beyond your own frame. That's not selflessness — it's wisdom. People who hold others' experiences alongside their own make better decisions, build deeper trust, and find more meaning in their work. You did that today.",
+    "target": "SUMMARY_D"
+  },
+
+  {
+    "id": "A3_R_NARROW",
+    "parentId": null,
+    "type": "reflection",
+    "text": "Today, your focus stayed close — on what you needed, what you faced, what you were solving. That's not failure; sometimes the problem demands it. But once in a while, pause and look sideways: someone near you is carrying something. Noticing that costs nothing and changes everything.",
+    "target": "SUMMARY_D"
+  },
+
+  {
+    "id": "SUMMARY_D",
+    "parentId": null,
+    "type": "decision",
+    "routing": [
+      {
+        "if": {
+          "type": "signal_count_gte",
+          "signals": ["axis1:internal", "axis2:contribution", "axis3:altrocentric"],
+          "threshold": 2
+        },
+        "target": "SUMMARY_A"
+      },
+      {
+        "else": true,
+        "target": "SUMMARY_B"
+      }
+    ]
+  },
+
+  {
+    "id": "SUMMARY_A",
+    "parentId": "SUMMARY_D",
+    "type": "summary",
+    "text": "Today you leaned toward agency, contribution, and awareness of others. That's not a perfect day — it's a conscious one. You noticed your hand in outcomes, gave something real, and kept others in view. That's the posture that compounds. Keep building it.",
+    "target": "END"
+  },
+
+  {
+    "id": "SUMMARY_B",
+    "parentId": "SUMMARY_D",
+    "type": "summary",
+    "text": "Today had real weight to it — circumstances pushed back, recognition felt thin, or the focus stayed close. That's honest. The fact that you paused to reflect means you already know something worth paying attention to. Tomorrow is a clean page.",
+    "target": "END"
+  },
+
+  {
+    "id": "END",
+    "parentId": null,
+    "type": "end",
+    "text": "Good night. See you tomorrow."
+  }
+]
